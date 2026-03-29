@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mystery Nook: Book Recommender by Majo</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+
+    <div id="main-app-container">
+
+        <header id="main-header" class="app-header" role="banner">
+            <h1 class="site-title">The Mystery Nook</h1>
+            <p class="site-author">Curated by Majo</p>
+        </header>
+
+        <main id="app-viewport" class="viewport-content" role="main">
+            
+            <section id="welcome-view" class="view-section welcome">
+                <h2>Looking for your next thrilling read?</h2>
+                <p>Our mystery engine will analyze your dark reading desires.</p>
+                <button id="btn-start-quiz" class="btn primary-btn" data-action="start">Start Quiz</button>
+            </section>
+
+            <section id="quiz-view" class="view-section quiz hidden" aria-hidden="true">
+                <div id="quiz-controls">
+                    <p id="question-counter">Question <span id="current-q">1</span>/<span id="total-q">3</span></p>
+                    <div id="progress-bar" class="progress"><div class="progress-fill"></div></div>
+                </div>
+                <div id="dynamic-quiz-container"></div>
+            </section>
+
+            <section id="loading-view" class="view-section loading hidden" aria-hidden="true">
+                <p>Majo is searching the archives...</p>
+                <div class="spinner"></div>
+            </section>
+
+            <section id="result-view" class="view-section result hidden" aria-hidden="true">
+                <h2>Your Perfect Match</h2>
+                <div id="dynamic-result-container"></div>
+                <button id="btn-restart-quiz" class="btn secondary-btn" data-action="restart">Try Again</button>
+            </section>
+
+        </main>
+
+        <footer id="main-footer" class="app-footer" role="contentinfo">
+            <p>&copy; 2026 The Mystery Nook. Coded with passion by <a href="#" class="portfolio-link">Majo</a>.</p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

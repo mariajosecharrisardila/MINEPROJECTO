@@ -1,0 +1,60 @@
+// 1. THE QUESTIONS (Our 3 master questions)
+// We use an Array [] to store Objects {} containing each question and its options.
+const quizQuestions = [
+    {
+        question: "What kind of pacing keeps you turning the pages?",
+        options: [
+            { text: "Fast-paced, edge-of-your-seat action.", value: "fast" },
+            { text: "Slow-burn, creeping psychological suspense.", value: "slow" }
+        ]
+    },
+    {
+        question: "What kind of twist makes a book a 5-star read for you?",
+        options: [
+            { text: "A mind-bending psychological twist that makes me question everything.", value: "psychological" },
+            { text: "A gritty, realistic reveal that I can solve alongside the detective.", value: "realistic" }
+        ]
+    },
+    {
+        question: "How dark do you want the atmosphere to be?",
+        options: [
+            { text: "Keep it focused on the mystery and the investigation.", value: "mystery" },
+            { text: "Borderline horror. Give me all the chills and terrifying moments.", value: "horror" }
+        ]
+    }
+];
+
+// 2. THE BOOK DATABASE (Our mystery library)
+// Each book has 'tags' that must match the 'values' from the quiz options.
+const bookDatabase = [
+    {
+        title: "The Silent Patient",
+        author: "Alex Michaelides",
+        description: "A famous painter shoots her husband five times in the face and then never speaks another word.",
+        tags: ["slow", "psychological", "mystery"], 
+        image: "silent-patient.jpg"
+    },
+    {
+        title: "The Whisper Man",
+        author: "Alex North",
+        description: "A serial killer who whispers at windows... and a copycat who brings the nightmare back.",
+        tags: ["fast", "realistic", "horror"],
+        image: "whisper-man.jpg"
+    }
+];
+
+// 3. VARIABLES DE ESTADO (Nuestra memoria a corto plazo)
+// Usamos 'let' porque estos valores van a ir cambiando durante el juego.
+const startBtn = document.getElementById('btn-start-quiz');
+const welcomeViewSection = document.getElementById('welcome-view');
+const quizViewSection = document.getElementById('quiz-view');
+
+function startQuiz () {
+  welcomeViewSection.classList.add('hidden')
+  quizViewSection.classList.remove('hidden');
+}
+
+startBtn.addEventListener('click', startQuiz);
+
+
+
