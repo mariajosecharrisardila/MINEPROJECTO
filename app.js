@@ -48,13 +48,40 @@ const bookDatabase = [
 const startBtn = document.getElementById('btn-start-quiz');
 const welcomeViewSection = document.getElementById('welcome-view');
 const quizViewSection = document.getElementById('quiz-view');
+const quizContainer = document.getElementById('dynamic-quiz-container');
 
 function startQuiz () {
-  welcomeViewSection.classList.add('hidden')
-  quizViewSection.classList.remove('hidden');
+    welcomeViewSection.classList.add('hidden')
+    quizViewSection.classList.remove('hidden');
+    quizViewSection.removeAttribute('aria-hidden');
+    renderQuestion();
 }
 
 startBtn.addEventListener('click', startQuiz);
+
+let currentQuestion = 0;
+
+function renderQuestion () {
+    const questionData = quizQuestions[currentQuestion];
+    const optionsHTML = questionData.options.map(option => {
+        return `<button class="btn" data-value="${option.value}">${option.text}</button>`; 
+    }).join('');
+
+    quizContainer.innerHTML = `
+    <h3>${questionData.question}</h3>
+    <div class ="options-grid">
+        ${optionsHTML}
+    </div>
+    `;
+}
+
+function handleOptionClick (event) {
+    if (event.target.matches('.btn')) {
+        console.log(event.target.dataset.value);
+    }
+}
+
+quizContainer.addEventListener('click', handleOptionClick);
 
 
 
