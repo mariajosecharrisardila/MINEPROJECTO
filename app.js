@@ -61,6 +61,8 @@ startBtn.addEventListener('click', startQuiz);
 
 let currentQuestion = 0;
 
+let userAnswers = [];
+
 function renderQuestion () {
     const questionData = quizQuestions[currentQuestion];
     const optionsHTML = questionData.options.map(option => {
@@ -77,7 +79,15 @@ function renderQuestion () {
 
 function handleOptionClick (event) {
     if (event.target.matches('.btn')) {
-        console.log(event.target.dataset.value);
+        userAnswers.push(event.target.dataset.value);
+
+        currentQuestion++;
+
+        if (currentQuestion < quizQuestions.length) {
+            renderQuestion();
+        } else {
+            
+        }
     }
 }
 
