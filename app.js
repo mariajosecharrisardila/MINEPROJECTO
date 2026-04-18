@@ -86,12 +86,19 @@ function handleOptionClick (event) {
         if (currentQuestion < quizQuestions.length) {
             renderQuestion();
         } else {
-            
+            calculateResult();
         }
     }
 }
+        function calculateResult() {
+            const userString = userAnswers.join(',');
+
+            const winnerBook = bookDatabase.find(book => {
+                return userString === book.tags.join(',');
+            });
+            
+            console.log(`Congrats, you have found your book ${winnerBook.title}`);
+        }
+
 
 quizContainer.addEventListener('click', handleOptionClick);
-
-
-
