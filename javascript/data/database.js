@@ -1,55 +1,7 @@
-class QuizQuestion {
-    #questionText;
-    #options;
+import { QuizQuestion } from '../classes/QuizQuestion.js';
+import { Book } from '../classes/Book.js';
 
-    constructor(questionText, options) {
-        this.#questionText = questionText;
-        this.#options = options;
-    }
-
-    get questionText() {
-        return this.#questionText;
-    }
-
-    get options() {
-        return this.#options;
-    }
-}
-
-class Book {
-    #title;
-    #author;
-    #description;
-    #tags;
-    #image;
-
-    constructor(title, author, description, tags, image) {
-        this.#title = title;
-        this.#author = author;
-        this.#description = description;
-        this.#tags = tags;
-        this.#image = image;
-    }
-
-    get title() { return this.#title; }
-    get author() { return this.#author; }
-    get description() { return this.#description; }
-    get image() { return this.#image; }
-
-
-    calculateMatchScore(userTags) {
-        let score = 0;
-        this.#tags.forEach(tag => {
-            if (userTags.includes(tag)) {
-                score++;
-            }
-        });
-        return score;
-    }
-}
-
-
-const quizQuestions = [
+export const quizQuestions = [
     new QuizQuestion(
         "What kind of pacing keeps you turning the pages?",
         [
@@ -85,10 +37,10 @@ const quizQuestions = [
             { text: "Bring on the blood and graphic descriptions.", value: "gory" },
             { text: "Keep the terror in my head (Psychological).", value: "psychological" }
         ]
-    ),
+    )
 ];
 
-const bookDatabase = [
+export const bookDatabase = [
     new Book(
         "Dark Secrets",
         "Michael Hjorth & Hans Rosenfeldt",
@@ -159,7 +111,6 @@ const bookDatabase = [
         ["slow", "mystery", "civilian", "urban", "psychological"],
         "eyes-on-you.jpg"
     ),
-
     new Book(
         "The Butcher",
         "Jennifer Hillier",
@@ -224,81 +175,3 @@ const bookDatabase = [
         "his-and-hers.jpg"
     )
 ];
-
-
-const startBtn = document.getElementById('btn-start-quiz');
-const welcomeViewSection = document.getElementById('welcome-view');
-const quizViewSection = document.getElementById('quiz-view');
-const quizContainer = document.getElementById('dynamic-quiz-container');
-const resultView = document.getElementById('result-view');
-const dynamicResultContainer = document.getElementById('dynamic-result-container');
-
-let currentQuestion = 0;
-let userAnswers = [];
-
-function startQuiz() {
-    welcomeViewSection.classList.add('hidden');
-    quizViewSection.classList.remove('hidden');
-    quizViewSection.removeAttribute('aria-hidden');
-    renderQuestion();
-}
-
-startBtn.addEventListener('click', startQuiz);
-
-function renderQuestion() {
-    const questionData = quizQuestions[currentQuestion];
-    
-    const optionsHTML = questionData.options.map(option => {
-        return `<button class="btn" data-value="${option.value}">${option.text}</button>`; 
-    }).join('');
-
-
-    quizContainer.innerHTML = `
-    <h3>${questionData.questionText}</h3>
-    <div class="options-grid">
-        ${optionsHTML}
-    </div>
-    `;
-}
-
-function handleOptionClick(event) {
-    if (event.target.matches('.btn')) {
-        userAnswers.push(event.target.dataset.value);
-
-        currentQuestion++;
-
-        if (currentQuestion < quizQuestions.length) {
-            renderQuestion();
-        } else {
-            calculateResult();
-        }
-    }
-}
-
-
-function calculateResult() {
-    let highestScore = 0;
-    let winnerBook = null;
-
-
-    bookDatabase.forEach(book => {
-        const score = book.calculateMatchScore(userAnswers);
-        
-        if (score > highestScore) {
-            highestScore = score;
-            winnerBook = book;
-        }
-    });
-
-    quizViewSection.classList.add('hidden');
-    resultView.classList.remove('hidden');
-
-    dynamicResultContainer.innerHTML = `
-    <h1>${winnerBook.title}</h1>
-    <img src="${winnerBook.image}" alt="Cover of ${winnerBook.title}">
-    <h3>By ${winnerBook.author}</h3>
-    <p>${winnerBook.description}</p>
-    `;
-}
-
-quizContainer.addEventListener('click', handleOptionClick);
