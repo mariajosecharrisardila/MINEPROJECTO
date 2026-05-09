@@ -2,3 +2,16 @@
     display: none !important;
 }
 
+#dynamic-result-container img {
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#dynamic-result-container img:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.6);
+}
