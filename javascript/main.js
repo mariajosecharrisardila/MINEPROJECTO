@@ -65,7 +65,7 @@ function calculateResult() {
 
     dynamicResultContainer.innerHTML = `
     <h1>${winnerBook.title}</h1>
-    <img src="${winnerBook.image}" alt="Cover of ${winnerBook.title}">
+    <img src="./img/${winnerBook.image}" alt="Cover of ${winnerBook.title}">
     <h3>By ${winnerBook.author}</h3>
     <p>${winnerBook.description}</p>
     `;
